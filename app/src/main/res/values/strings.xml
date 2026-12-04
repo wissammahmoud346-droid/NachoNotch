@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nacho Notch</string>
+    <string name="app_name">Nacho Notch Fork</string>
 
     <!--Titles-->
     <string name="hide_notch">Hide Notch</string>
@@ -58,6 +58,9 @@
 
     <string name="force_light_status_bar_icons">Force Light Status Bar Icons</string>
     <string name="force_light_status_bar_icons_desc">Forces icons in the status bar to always be white. This may also cause the navigation bar buttons to turn white, in which case you can consider enabling \"Black-Out Navigation Bar\".</string>
+
+    <string name="show_in_immersive">Try overlay in fullscreen apps</string>
+    <string name="show_in_immersive_desc">Experimental: attempts to show the top bar in ordinary immersive apps. It may cover app content and can still be blocked by Android, secure apps, or the lock screen.</string>
 
     <string name="back">Back</string>
 </resources>

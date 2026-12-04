@@ -7,7 +7,6 @@ import android.service.quicksettings.TileService
 import android.widget.Toast
 import androidx.core.service.quicksettings.PendingIntentActivityWrapper
 import androidx.core.service.quicksettings.TileServiceCompat
-import com.bugsnag.android.Bugsnag
 import com.xda.nachonotch.R
 import com.xda.nachonotch.util.*
 import com.xda.nachonotch.util.Utils.TERMS_VERSION

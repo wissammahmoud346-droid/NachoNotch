@@ -163,5 +163,5 @@ fun Context.launchEmail(to: String, subject: String) {
 }
 
 object Utils {
-    const val TERMS_VERSION = 1
+    const val TERMS_VERSION = 2
 }

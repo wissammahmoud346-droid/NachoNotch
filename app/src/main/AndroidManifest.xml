@@ -29,9 +29,12 @@
         <service
             android:name=".services.BackgroundHandler"
             android:enabled="true"
-            android:exported="true"
-            android:foregroundServiceType="specialUse"
-            />
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-enabled display overlay service" />
+        </service>
         <service android:name=".services.BackgroundJobService"
             android:enabled="true"
             android:exported="true"
@@ -105,8 +108,5 @@
             </intent-filter>
         </activity>
 
-        <meta-data
-            android:name="com.bugsnag.android.API_KEY"
-            android:value="4a133a85cc531d7fc93e9f88818ff85e"/>
     </application>
 </manifest>

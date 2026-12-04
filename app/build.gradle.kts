@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.bugsnag.android)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlinx.atomicfu)
@@ -15,8 +14,8 @@ android {
         applicationId = "com.xda.nachonotch"
         minSdk = 24
         targetSdk = 36
-        versionCode = 47
-        versionName = versionCode.toString()
+        versionCode = 48
+        versionName = "48-fork"
 
         resValue("string", "applicationId", "$applicationId")
 
@@ -68,6 +67,4 @@ dependencies {
     implementation(libs.markwon)
     implementation(libs.taskerpluginlibrary)
     implementation(libs.hiddenapibypass)
-    implementation(libs.bugsnag.android)
-    implementation(libs.bugsnag.android.performance)
 }

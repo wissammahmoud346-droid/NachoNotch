@@ -2,9 +2,6 @@
 activityCompose = "1.10.1"
 androidGradlePlugin = "8.10.1"
 appcompat = "1.7.1"
-bugsnagAndroid = "6.13.0"
-bugsnagAndroidGradlePlugin = "8.1.0"
-bugsnagAndroidPerformance = "1.14.0"
 composeBom = "2025.06.00"
 constraintlayout = "2.2.1"
 hiddenapibypass = "6.1"
@@ -20,8 +17,6 @@ taskerpluginlibrary = "0.4.10"
 [libraries]
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
-bugsnag-android = { module = "com.bugsnag:bugsnag-android", version.ref = "bugsnagAndroid" }
-bugsnag-android-performance = { module = "com.bugsnag:bugsnag-android-performance", version.ref = "bugsnagAndroidPerformance" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 compose-foundation = { module = "androidx.compose.foundation:foundation" }
 compose-material3 = { module = "androidx.compose.material3:material3" }
@@ -39,7 +34,6 @@ taskerpluginlibrary = { module = "com.joaomgcd:taskerpluginlibrary", version.ref
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
-bugsnag-android = { id = "com.bugsnag.android.gradle", version.ref = "bugsnagAndroidGradlePlugin" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlinx-atomicfu = { id = "org.jetbrains.kotlinx.atomicfu", version.ref = "kotlinx-atomicfu" }

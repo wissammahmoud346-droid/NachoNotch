@@ -26,6 +26,13 @@
             android:key="force_light_status_bar_icons"
             />
 
+        <com.xda.nachonotch.preferences.MaterialSwitchPreference
+            android:title="@string/show_in_immersive"
+            android:summary="@string/show_in_immersive_desc"
+            android:key="show_in_immersive"
+            android:defaultValue="false"
+            />
+
     </PreferenceCategory>
 
     <PreferenceCategory

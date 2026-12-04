@@ -20,6 +20,7 @@ class PrefManager private constructor(private val context: Context) {
         const val TOP_CORNER_HEIGHT = "top_corner_height"
         const val TOP_CORNER_WIDTH = "top_corner_width"
         const val FORCE_LIGHT_STATUS_BAR_ICONS = "force_light_status_bar_icons"
+        const val SHOW_IN_IMMERSIVE = "show_in_immersive"
 
         @SuppressLint("StaticFieldLeak")
         private var instance: PrefManager? = null
@@ -68,6 +69,9 @@ class PrefManager private constructor(private val context: Context) {
 
     val forceLightStatusBarIcons: Boolean
         get() = getBoolean(FORCE_LIGHT_STATUS_BAR_ICONS, false)
+
+    val showInImmersive: Boolean
+        get() = getBoolean(SHOW_IN_IMMERSIVE, false)
 
     val navBarHeight: Int
         get() = getInt(NAV_HEIGHT, context.resourceNavBarHeight)

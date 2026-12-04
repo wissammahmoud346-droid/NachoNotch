@@ -26,12 +26,15 @@ class TopOverlay(context: Context) : BaseOverlay(context, backgroundColor = Colo
     }
 
     override val listenKeys: List<String>
-        get() = listOf(PrefManager.STATUS_HEIGHT)
+        get() = listOf(PrefManager.STATUS_HEIGHT, PrefManager.SHOW_IN_IMMERSIVE)
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         super.onSharedPreferenceChanged(sharedPreferences, key)
 
         when (key) {
+            PrefManager.SHOW_IN_IMMERSIVE -> {
+                if (canShow()) show() else hide()
+            }
             PrefManager.FORCE_LIGHT_STATUS_BAR_ICONS -> {
                 params.updateLightIconsState()
 
@@ -59,8 +62,10 @@ class TopOverlay(context: Context) : BaseOverlay(context, backgroundColor = Colo
     }
 
     override fun canShow(): Boolean {
-        return !context.environmentManager.hasAllStatuses(EnvironmentManager.EnvironmentStatus.STATUS_IMMERSIVE)
-                && checkLandscape()
+        val isImmersive = context.environmentManager.hasAllStatuses(
+            EnvironmentManager.EnvironmentStatus.STATUS_IMMERSIVE,
+        )
+        return (context.prefManager.showInImmersive || !isImmersive) && checkLandscape()
     }
 
     private fun WindowManager.LayoutParams.updateLightIconsState() {
