@@ -66,5 +66,4 @@ dependencies {
     //Other
     implementation(libs.markwon)
     implementation(libs.taskerpluginlibrary)
-    implementation(libs.hiddenapibypass)
 }

@@ -4,7 +4,6 @@ androidGradlePlugin = "8.10.1"
 appcompat = "1.7.1"
 composeBom = "2025.06.00"
 constraintlayout = "2.2.1"
-hiddenapibypass = "6.1"
 kotlin = "2.1.21"
 kotlinx-atomicfu = "0.27.0"
 kotlinxCoroutinesCore = "1.10.2"
@@ -21,7 +20,6 @@ compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeB
 compose-foundation = { module = "androidx.compose.foundation:foundation" }
 compose-material3 = { module = "androidx.compose.material3:material3" }
 constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintlayout" }
-hiddenapibypass = { module = "org.lsposed.hiddenapibypass:hiddenapibypass", version.ref = "hiddenapibypass" }
 kotlin-stdlib-jdk8 = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref = "kotlin" }
 kotlinx-atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version.ref = "kotlinx-atomicfu" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinxCoroutinesCore" }

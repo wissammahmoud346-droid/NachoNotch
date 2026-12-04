@@ -3,10 +3,7 @@ package com.xda.nachonotch.util
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Build
 import android.provider.Settings
-import android.view.DisplayInfo
-import android.view.IRotationWatcher
 import android.view.Surface
 import com.xda.nachonotch.views.BaseOverlay
 import com.xda.nachonotch.views.BottomLeftCorner
@@ -54,27 +51,11 @@ class OverlayHandler private constructor(private val context: Context) : Immersi
     private val immersiveManager by lazy {
         ImmersiveHelperManager(context, this)
     }
-    private val rotationWatcher by lazy {
-        object : IRotationWatcher.Stub() {
-            override fun onRotationChanged(rotation: Int) {
-                immersiveManager.add()
-
-                val displayInfo = DisplayInfo()
-                context.displayCompat.getDisplayInfo(displayInfo)
-
-                val hideBars = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    val topCutoutInset = displayInfo.displayCutout?.safeInsets?.top
-                    LoggingBugsnag.leaveBreadcrumb("Top cutout inset $topCutoutInset")
-
-                    (topCutoutInset?.let { it <= 0 }) ?: (rotation != Surface.ROTATION_0)
-                } else {
-                    rotation != Surface.ROTATION_0
-                }
-
-                context.environmentManager.setStatus(hideBars, EnvironmentManager.EnvironmentStatus.LANDSCAPE)
-            }
+    private val rotationWatcher: (Int) -> Unit = { rotation ->
+        immersiveManager.add()
+        val hideBars = rotation != Surface.ROTATION_0
+        context.environmentManager.setStatus(hideBars, EnvironmentManager.EnvironmentStatus.LANDSCAPE)
         }
-    }
     private val created = atomic(false)
 
     fun onCreate() {

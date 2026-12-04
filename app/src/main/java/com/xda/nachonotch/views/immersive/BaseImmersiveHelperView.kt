@@ -73,7 +73,9 @@ open class BaseImmersiveHelperView(
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         rootWindowInsets?.let { handleInsets(it) }
 
-        getBoundsOnScreen(rect)
+        val location = IntArray(2)
+        getLocationOnScreen(location)
+        rect.set(location[0], location[1], location[0] + width, location[1] + height)
 
         LoggingBugsnag.leaveBreadcrumb("Laying out ${this::class.java.name} with insets $rootWindowInsets and layout ${rect}.")
 

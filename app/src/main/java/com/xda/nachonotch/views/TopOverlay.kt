@@ -5,7 +5,7 @@ import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Build
 import android.view.Gravity
-import android.view.WindowInsetsController
+import android.view.View
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND
 import android.view.WindowManager.LayoutParams.MATCH_PARENT
@@ -78,12 +78,10 @@ class TopOverlay(context: Context) : BaseOverlay(context, backgroundColor = Colo
             flags and FLAG_DIM_BEHIND.inv()
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            insetsFlags.appearance = if (forceLightIcons) {
-                insetsFlags.appearance or WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-            } else {
-                insetsFlags.appearance and WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS.inv()
-            }
+        systemUiVisibility = if (forceLightIcons) {
+            systemUiVisibility and View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv()
+        } else {
+            systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
         }
 
         dimAmount = if (forceLightIcons && !useZeroDimAmount) 0.000001f else 0f
